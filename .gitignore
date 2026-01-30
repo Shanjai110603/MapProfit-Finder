@@ -1,0 +1,60 @@
+# Chrome Extension - MapProfit Finder
+# Git Ignore File
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Node modules (if using any build tools)
+node_modules/
+npm-debug.log*
+
+# Build artifacts (if any)
+dist/
+build/
+*.zip
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Personal/Test Data
+test_data/
+*.local.js
+
+# Environment variables
+.env
+.env.local
+
+# Chrome Extension specific
+*.pem
+*.crx
+key.pem
+
+# Backup files
+*.backup
+*.bak
+*~
+
+# MacOS
+__MACOSX/

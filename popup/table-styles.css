@@ -1,0 +1,325 @@
+/* ==========================================
+   TABLE GRID VIEW STYLES
+   ========================================== */
+
+/* View Toggle Buttons */
+.view-toggle-group {
+    display: flex;
+    gap: 0;
+    background: var(--bg-input);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+}
+
+.view-toggle-btn {
+    padding: 6px 12px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    font-size: 16px;
+}
+
+.view-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.view-toggle-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* Table Container */
+.leads-table-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: calc(100vh - 140px);
+}
+
+.table-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+}
+
+.table-wrapper {
+    overflow: auto;
+    flex: 1;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+}
+
+/* Table Styling */
+.leads-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.leads-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg-sidebar);
+}
+
+.leads-table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+    user-select: none;
+}
+
+.leads-table th.sortable {
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.leads-table th.sortable:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+}
+
+.leads-table th.sortable.active {
+    color: var(--primary);
+}
+
+.sort-icon {
+    font-size: 10px;
+    opacity: 0.5;
+    margin-left: 4px;
+}
+
+.sortable.active .sort-icon {
+    opacity: 1;
+}
+
+/* Column Widths */
+.col-checkbox {
+    width: 40px;
+    text-align: center;
+}
+
+.col-score {
+    width: 70px;
+}
+
+.col-name {
+    min-width: 180px;
+}
+
+.col-category {
+    min-width: 150px;
+}
+
+.col-city {
+    width: 120px;
+}
+
+.col-status {
+    width: 110px;
+}
+
+.col-contact {
+    min-width: 200px;
+}
+
+.col-tech {
+    min-width: 150px;
+}
+
+.col-actions {
+    width: 180px;
+}
+
+/* Table Body */
+.leads-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+}
+
+.leads-table tbody tr:hover {
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.leads-table tbody tr.selected {
+    background: rgba(59, 130, 246, 0.15);
+}
+
+.leads-table td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+/* Cell Content Styling */
+.table-score-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 12px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.table-score-badge.high {
+    background: var(--success);
+    color: white;
+}
+
+.table-score-badge.medium {
+    background: var(--warning);
+    color: white;
+}
+
+.table-score-badge.low {
+    background: var(--text-muted);
+    color: white;
+}
+
+.table-business-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.table-smart-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.table-status-badge {
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.status-new {
+    background: var(--primary);
+    color: white;
+}
+
+.status-email-sent {
+    background: var(--accent);
+    color: white;
+}
+
+.status-whatsapp-sent {
+    background: #25D366;
+    color: white;
+}
+
+.status-replied {
+    background: var(--warning);
+    color: white;
+}
+
+.status-interested {
+    background: #FF6B35;
+    color: white;
+}
+
+.status-closed {
+    background: var(--success);
+    color: white;
+}
+
+.table-contact-info {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.table-contact-info a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.table-contact-info a:hover {
+    text-decoration: underline;
+}
+
+.table-tech-stack {
+    font-size: 11px;
+    color: var(--text-secondary);
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.table-actions {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.table-actions .btn-sm {
+    padding: 4px 8px;
+    font-size: 11px;
+}
+
+/* Checkbox Styling */
+.leads-table input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+/* Empty State */
+.table-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.table-empty-state h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+/* Bulk Actions */
+#btn-bulk-email,
+#btn-bulk-delete {
+    transition: all 0.2s;
+}
+
+#bulk-count {
+    font-weight: 700;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+    .col-tech {
+        display: none;
+    }
+
+    .col-city {
+        display: none;
+    }
+}
+
+@media (max-width: 1200px) {
+    .col-contact {
+        min-width: 150px;
+    }
+}

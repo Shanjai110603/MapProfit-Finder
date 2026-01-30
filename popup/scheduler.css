@@ -1,0 +1,85 @@
+/* Follow-up Scheduler Styles */
+
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.toggle-row label {
+    margin: 0;
+}
+
+.followups-list {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.followup-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    transition: all 0.2s;
+}
+
+.followup-card.overdue {
+    border-color: var(--danger);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.followup-card:hover {
+    border-color: var(--primary);
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.followup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.followup-business {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.followup-time {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.followup-category {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.followup-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.followup-actions .btn-sm {
+    font-size: 10px;
+    padding: 4px 10px;
+}
+
+.badge-danger {
+    background: var(--danger);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MapProfit Finder</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="table-styles.css">
+  <link rel="stylesheet" href="location-groups.css">
+  <link rel="stylesheet" href="filter-builder.css">
+  <link rel="stylesheet" href="templates.css">
+  <link rel="stylesheet" href="analytics.css">
+  <link rel="stylesheet" href="scheduler.css">
+  <link rel="stylesheet" href="utilities.css">
+</head>
+
+<body>
+
+  <!-- Core Libraries (Global scope) -->
+  <script src="../lib/scoring.js"></script>
+  <script src="../lib/intelligence.js"></script>
+  <script src="../utils/validator.js"></script>
+
+  <!-- Enterprise Features (Global scope) -->
+  <script src="../lib/filters.js"></script>
+  <script src="../lib/templates.js"></script>
+  <script src="../lib/scheduler.js"></script>
+  <script src="../lib/deduplication.js"></script>
+  <script src="../lib/territory.js"></script>
+  <script src="../lib/nlp.js"></script>
+  <script src="../lib/custom-fields.js"></script>
+  <script src="../lib/macros.js"></script>
+  <script src="../services/enrichment.js"></script>
+  <script src="../utils/exporters.js"></script>
+  <script src="../utils/backup.js"></script>
+  <script src="../utils/security.js"></script>
+  <script src="modules/analytics.js"></script>
+
+  <!-- ES Modules (type="module") -->
+  <script src="../lib/db.js" type="module"></script>
+  <script src="../lib/utils.js" type="module"></script>
+  <script src="../utils/csvExport.js" type="module"></script>
+  <script src="modules/crm.js" type="module"></script>
+  <script src="modules/scraper.js" type="module"></script>
+  <script src="modules/settings.js" type="module"></script>
+  <script src="modules/outreach.js" type="module"></script>
+  <script src="main.js" type="module"></script>
+
+  <!-- App Container -->
+  <div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h1>MapProfit</h1>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="tab-scraper">
+          <span class="icon">🔍</span> <span class="label">Scraper</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-crm">
+          <span class="icon">👥</span> <span class="label">CRM</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-analytics">
+          <span class="icon">📊</span> <span class="label">Analytics</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-settings">
+          <span class="icon">⚙️</span> <span class="label">Settings</span>
+        </button>
+      </nav>
+      <div class="user-status">
+        <button id="btn-auth" class="btn-sm btn-ghost">Connect Gmail</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content-area">
+
+      <!-- Scraper Tab -->
+      <div id="tab-scraper" class="tab-content">
+        <div class="header-row">
+          <h2>Find Clients</h2>
+          <div style="display:flex; gap:5px;">
+            <button id="btn-reset-queue" class="btn-secondary btn-sm" title="Reset Selection">↺</button>
+            <button id="btn-open-maps" class="btn-primary-outline btn-sm">Open Maps</button>
+          </div>
+        </div>
+
+        <div class="card scraper-card">
+          <!-- Multi-Location Selector -->
+          <div class="multi-select-container" style="margin-bottom:20px;">
+            <label class="section-label">Target Locations</label>
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+              <button id="btn-select-all-locations" class="btn-sm btn-ghost">Select All</button>
+              <span id="location-count" style="font-size:11px; color:var(--text-secondary);"></span>
+            </div>
+            <div id="scrape-location-select" class="chips-wrapper">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="multi-select-container">
+            <label class="section-label">Target Categories</label>
+            <div id="scrape-multi-select" class="chips-wrapper">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="scraper-actions">
+            <button id="btn-scrape" class="btn-primary btn-lg pulse-animation">Start Scraping</button>
+            <button id="btn-stop" class="btn-danger btn-lg hidden">Stop Operation</button>
+          </div>
+
+          <div class="live-stats">
+            <span>Leads Scraped: <strong id="scrape-count">0</strong></span>
+          </div>
+        </div>
+
+        <div class="instruction-box">
+          <p>Select categories above, click <b>Open Maps</b>, and then <b>Start Scraping</b>.</p>
+        </div>
+      </div>
+
+      <!-- CRM Tab -->
+      <div id="tab-crm" class="tab-content hidden">
+        <div class="header-row">
+          <h2>CRM</h2>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <!-- View Toggle -->
+            <div class="view-toggle-group">
+              <button id="btn-view-cards" class="view-toggle-btn active" title="Card View">
+                <span>🃏</span>
+              </button>
+              <button id="btn-view-table" class="view-toggle-btn" title="Table View">
+                <span>📊</span>
+              </button>
+            </div>
+            <small style="font-size:10px; color:var(--text-muted); display:flex; gap:5px;">
+              <span>⬆⬇ Nav</span>
+              <span><b>E</b> Mail</span>
+              <span><b>W</b> App</span>
+            </small>
+            <select id="crm-filter-status" class="select-input-sm">
+              <option value="ALL">All Leads</option>
+              <option value="NEW">New</option>
+              <option value="EMAIL_SENT">Contacted</option>
+              <option value="REPLIED">Replied</option>
+              <option value="INTERESTED">Interested</option>
+              <option value="CLOSED">Closed</option>
+            </select>
+            <button id="btn-export" class="btn-icon" title="Export CSV">📥</button>
+          </div>
+        </div>
+
+        <!-- Advanced Filter Builder -->
+        <div class="filter-builder card" style="margin-bottom:15px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h4 style="margin:0; font-size:13px;">Advanced Filters</h4>
+            <div style="display:flex; gap:8px;">
+              <button id="btn-clear-filters" class="btn-sm btn-ghost">Clear</button>
+              <button id="btn-save-filter" class="btn-sm btn-secondary">Save Preset</button>
+            </div>
+          </div>
+
+          <!-- Filter Conditions -->
+          <div id="filter-conditions-container">
+            <!-- Dynamic filter rows -->
+          </div>
+          <button id="btn-add-condition" class="btn-sm btn-primary-outline" style="margin-top:8px;">+ Add
+            Condition</button>
+
+          <!-- Saved Presets -->
+          <div id="saved-filters" class="saved-filters" style="margin-top:15px; display:none;">
+            <label style="font-size:11px; color:var(--text-secondary);">Quick Filters:</label>
+            <div id="filter-presets-list" class="filter-presets">
+              <!-- Preset buttons injected here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Card View Container -->
+        <div id="leads-list" class="leads-container">
+          <!-- Leads Injected Here -->
+        </div>
+
+        <!-- Table View Container -->
+        <div id="leads-table-container" class="leads-table-container hidden">
+          <div class="table-controls">
+            <button id="btn-select-all" class="btn-sm btn-ghost">Select All</button>
+            <button id="btn-bulk-email" class="btn-sm btn-primary" style="display:none;">Bulk Email (<span
+                id="bulk-count">0</span>)</button>
+            <button id="btn-bulk-delete" class="btn-sm btn-danger" style="display:none;">Delete Selected</button>
+          </div>
+          <div class="table-wrapper">
+            <table id="leads-table" class="leads-table">
+              <thead>
+                <tr>
+                  <th class="col-checkbox"><input type="checkbox" id="checkbox-all"></th>
+                  <th class="col-score sortable" data-sort="masterScore">Score <span class="sort-icon">↕</span></th>
+                  <th class="col-name sortable" data-sort="businessName">Business <span class="sort-icon">↕</span></th>
+                  <th class="col-category sortable" data-sort="category">Category <span class="sort-icon">↕</span></th>
+                  <th class="col-city sortable" data-sort="city">City <span class="sort-icon">↕</span></th>
+                  <th class="col-status sortable" data-sort="status">Status <span class="sort-icon">↕</span></th>
+                  <th class="col-contact">Contact</th>
+                  <th class="col-tech">Tech Stack</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics Tab -->
+      <div id="tab-analytics" class="tab-content hidden">
+        <h2>Performance</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span id="stat-total">0</span>
+            <label>Total Leads</label>
+          </div>
+          <div class="stat-card">
+            <span id="stat-qualified" class="text-success">0</span>
+            <label>Qualified (85+)</label>
+          </div>
+          <div class="stat-card">
+            <span id="stat-sent">0</span>
+            <label>Outreach Sent</label>
+          </div>
+          <div class="stat-card">
+            <span id="stat-replied" class="text-brand">0</span>
+            <label>Replies</label>
+          </div>
+        </div>
+
+        <div class="funnel-section card">
+          <h3>Conversion Funnel</h3>
+          <div class="funnel-row">
+            <label>Qualified</label>
+            <div class="bar-bg">
+              <div id="bar-qualified" class="bar-fill options-q"></div>
+            </div>
+          </div>
+          <div class="funnel-row">
+            <label>Contacted</label>
+            <div class="bar-bg">
+              <div id="bar-sent" class="bar-fill options-s"></div>
+            </div>
+          </div>
+          <div class="funnel-row">
+            <label>Replied</label>
+            <div class="bar-bg">
+              <div id="bar-replied" class="bar-fill options-r"></div>
+              <div id="funnel-chart" class="funnel-container">
+                <!-- Funnel visualization -->
+              </div>
+            </div>
+
+            <!-- Category Performance -->
+            <div class="card" style="margin-bottom:15px;">
+              <h3>Category Performance</h3>
+              <div id="category-chart" class="category-performance">
+                <!-- Category bars -->
+              </div>
+            </div>
+
+            <!-- Score Distribution -->
+            <div class="card">
+              <h3>Lead Score Distribution</h3>
+              <div id="score-histogram" class="score-distribution">
+                <!-- Histogram -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings Tab -->
+          <div id="tab-settings" class="tab-content hidden">
+            <h2>Settings</h2>
+
+            <div class="card">
+              <h3>Search Parameters</h3>
+              <!-- Location Manager -->
+              <label>Target Locations</label>
+              <div style="display:flex; gap:8px; margin-bottom: 8px;">
+                <input type="text" id="setting-new-location" placeholder="Add City (e.g. London, UK)">
+                <button id="btn-add-location" class="btn-primary">+</button>
+              </div>
+              <div id="settings-location-list" class="chips-wrapper-sm" style="margin-bottom: 15px;"></div>
+
+              <label>Custom Categories</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="new-category" placeholder="Add Custom Niche">
+                <button id="btn-add-cat" class="btn-primary">+</button>
+              </div>
+              <div id="settings-cat-list" class="chips-wrapper-sm"></div>
+
+              <button id="btn-save-search-params" class="btn-primary btn-lg" style="margin-top:15px;">Save &
+                Apply</button>
+            </div>
+
+            <div class="card settings-card">
+              <h3>Follow-up Scheduler ⏰</h3>
+              <p style="font-size:12px; color:var(--text-secondary); margin-bottom:15px;">Automated reminders for lead
+                follow-ups</p>
+
+              <div class="toggle-row">
+                <label>Enable Auto-Scheduling</label>
+                <label class="switch">
+                  <input type="checkbox" id="followup-enabled">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <label>Follow-up Cadence</label>
+              <select id="followup-cadence">
+                <option value="AGGRESSIVE">Aggressive (1, 3, 7, 14 days)</option>
+                <option value="BALANCED">Balanced (3, 7, 14, 30 days)</option>
+                <option value="GENTLE">Gentle (7, 14, 30, 60 days)</option>
+                <option value="CUSTOM">Custom</option>
+              </select>
+
+              <input type="text" id="followup-custom-days" placeholder="e.g., 3, 7, 14"
+                style="display:none; margin-top:10px;">
+
+              <div class="toggle-row" style="margin-top:15px;">
+                <label>Browser Notifications</label>
+                <label class="switch">
+                  <input type="checkbox" id="followup-notifications">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <h4 style="margin-top:20px; margin-bottom:10px; font-size:13px;">Scheduled Follow-ups</h4>
+              <div id="scheduled-followups-list" class="followups-list">
+                <!-- Follow-up cards injected here -->
+              </div>
+            </div>
+
+            <div class="card settings-card">
+              <h3>Outreach Config</h3>
+              <label>Max Daily Emails</label>
+              <input type="number" id="setting-max-emails" value="10">
+
+              <label>Gmail Polling (Minutes)</label>
+              <input type="number" id="setting-poll" value="60">
+
+              <button id="btn-save-global" class="btn-primary margin-top">Save Config</button>
+            </div>
+
+            <div class="card">
+              <h3>Target</h3>
+              <div style="margin-bottom: 15px;">
+                <label style="font-size:11px; color:var(--text-secondary);">Location</label>
+                <select id="scraper-location-select" style="margin-bottom:5px;"></select>
+                <!-- Fallback/Quick Edit not needed if list is comprehensive, but good to keep inputs clean. 
+                     We'll rely on the select populating from the list. -->
+              </div>
+
+              <h3 style="margin-bottom:5px;">Select Niches</h3>
+            </div>
+
+            <div class="card settings-card">
+              <h3>SMTP (Optional)</h3>
+              <input type="text" id="smtp-host" placeholder="Host (smtp.gmail.com)">
+              <input type="text" id="smtp-port" placeholder="Port (465)">
+              <input type="text" id="smtp-user" placeholder="User / Email">
+              <input type="password" id="smtp-pass" placeholder="App Password">
+              <button id="btn-save-smtp" class="btn-primary margin-top">Save SMTP</button>
+            </div>
+
+            <div class="card settings-card">
+              <h3>Email Templates 📧</h3>
+              <p style="font-size:12px; color:var(--text-secondary); margin-bottom:15px;">Create dynamic templates with
+                smart variables: {{role}}, {{top_need}}, {{tech_stack}}, {{category}}</p>
+
+              <!-- Template Builder -->
+              <div style="margin-bottom:15px;">
+                <label>Template Name</label>
+                <input type="text" id="template-name" placeholder="e.g., 'Dentist Pitch', 'Generic B2B'">
+
+                <label>Subject Line</label>
+                <input type="text" id="template-subject" placeholder="Quick question about {{category}}">
+
+                <label>Message Body</label>
+                <textarea id="template-body" rows="8" placeholder="Hi {{role}},
+
+I noticed your business could benefit from {{top_need}}. 
+
+We specialize in helping {{category}} businesses like yours..."></textarea>
+
+                <label>Category (Optional - leave blank for general template)</label>
+                <input type="text" id="template-category" placeholder="e.g., 'Dentist', 'Law Firm'">
+
+                <div style="display:flex; gap:8px; margin-top:10px;">
+                  <button id="btn-save-template" class="btn-primary">Save Template</button>
+                  <button id="btn-clear-template" class="btn-ghost">Clear</button>
+                </div>
+              </div>
+
+              <!-- Saved Templates List -->
+              <div id="templates-list" class="templates-list">
+                <!-- Templates injected here -->
+              </div>
+            </div>
+
+            <div class="card settings-card">
+              <h3>Data Management</h3>
+              <div class="flex-row">
+                <button id="btn-backup" class="btn-secondary">Backup Data</button>
+                <button id="btn-restore" class="btn-secondary">Restore Data</button>
+              </div>
+              <input type="file" id="file-restore" style="display:none">
+            </div>
+
+            <div class="card settings-card">
+              <div class="flex-row center-y">
+                <span>Dark Mode</span>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-dark">
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Templates Section Hidden for simplicty in V2 UI, using defaults or can add back if requested -->
+            <div class="card settings-card">
+              <h3>Templates</h3>
+              <select id="tpl-select"></select>
+              <input type="text" id="tpl-name" placeholder="Template Name" disabled>
+              <input type="text" id="tpl-subject" placeholder="Subject">
+              <textarea id="tpl-body" rows="4"
+                placeholder="Body (use {Name}, {BusinessName}, {Role}, {Needs})"></textarea>
+              <div class="flex-row">
+                <button id="btn-save-settings" class="btn-primary">Save Template</button>
+                <!-- ID reused from old logic match -->
+                <button id="btn-delete-tpl" class="btn-danger-outline" style="display:none">Delete</button>
+              </div>
+            </div>
+
+          </div>
+
+    </main>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+/* Location Groups Container */
+.groups-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.location-group {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+}
+
+.group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.group-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.group-cities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 11px;
+}
+
+.group-city-badge {
+    background: var(--bg-input);
+    padding: 3px 8px;
+    border-radius: 10px;
+    color: var(--text-secondary);
+}
+
+.btn-delete-group {
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 6px;
+}
+
+.btn-delete-group:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 4px;
+}
